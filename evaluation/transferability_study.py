@@ -23,7 +23,7 @@ from sklearn.metrics import average_precision_score
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from analysis.attack_effectiveness import (
+from evaluation.attack_effectiveness import (
     fgsm_attack,
     load_multilabel_model,
     pgd_attack,

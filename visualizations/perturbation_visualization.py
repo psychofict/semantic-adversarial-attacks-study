@@ -24,7 +24,7 @@ import torch.nn as nn
 from matplotlib.gridspec import GridSpec
 from torchvision import transforms
 
-from analysis.attack_effectiveness import (
+from evaluation.attack_effectiveness import (
     fgsm_attack,
     load_multilabel_model,
     pgd_attack,

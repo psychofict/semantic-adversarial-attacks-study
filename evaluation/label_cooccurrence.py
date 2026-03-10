@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Label co-occurrence analysis for multi-label datasets.
+"""Label co-occurrence study for multi-label datasets.
 
 Builds co-occurrence matrices, computes conditional label probabilities,
 identifies strongly correlated label pairs, and produces publication-quality
@@ -105,7 +105,7 @@ def load_coco_annotations(annotation_path: str) -> Tuple[np.ndarray, List[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Co-occurrence analysis
+# Co-occurrence computation
 # ---------------------------------------------------------------------------
 
 def build_cooccurrence_matrix(label_matrix: np.ndarray) -> np.ndarray:
@@ -277,7 +277,7 @@ def main() -> None:
     print(f"[INFO] Loaded {label_matrix.shape[0]} images, "
           f"{label_matrix.shape[1]} labels.")
 
-    # Analysis
+    # Computation
     cooccur = build_cooccurrence_matrix(label_matrix)
     label_counts = label_matrix.sum(axis=0)
     cond_prob = compute_conditional_probabilities(cooccur, label_counts)
@@ -295,7 +295,7 @@ def main() -> None:
     graph_path = os.path.join(args.output_dir, "cooccurrence_graph.png")
     plot_cooccurrence_graph(cond_prob, label_names, graph_path)
 
-    print("\n[DONE] Co-occurrence analysis complete.")
+    print("\n[DONE] Co-occurrence evaluation complete.")
 
 
 if __name__ == "__main__":

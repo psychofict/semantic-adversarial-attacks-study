@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Semantic-Aware Multi-Label Adversarial Attacks -- Analysis Notebook
-===================================================================
+Semantic-Aware Multi-Label Adversarial Attacks -- Exploration Notebook
+=====================================================================
 
-This script is structured as a notebook-style analysis pipeline.  Each
+This script is structured as a notebook-style exploration pipeline.  Each
 section is self-contained and can be run independently in an interactive
 Python session or converted to a Jupyter notebook with ``jupytext``.
 
 Sections
 --------
 1. Dataset & label statistics
-2. Label co-occurrence analysis
+2. Label co-occurrence study
 3. Attack generation (FGSM / PGD / Semantic)
 4. mAP evaluation and comparison
 5. Per-label vulnerability ranking
@@ -44,7 +44,7 @@ from sklearn.metrics import average_precision_score
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from analysis.attack_effectiveness import (
+from evaluation.attack_effectiveness import (
     attack_success_rate,
     compute_multilabel_metrics,
     fgsm_attack,
@@ -53,7 +53,7 @@ from analysis.attack_effectiveness import (
     pgd_attack,
     semantic_aware_attack,
 )
-from analysis.label_cooccurrence import (
+from evaluation.label_cooccurrence import (
     build_cooccurrence_matrix,
     compute_conditional_probabilities,
     find_strong_correlations,
@@ -104,7 +104,7 @@ print(f"Label frequency range: {synthetic_labels.mean(0).min():.2f} -- "
 
 
 # %% [markdown]
-# # 2. Label Co-occurrence Analysis
+# # 2. Label Co-occurrence Study
 
 # %%
 cooccur = build_cooccurrence_matrix(synthetic_labels)
@@ -227,7 +227,7 @@ print(f"  Semantic adversarials mAP: {target_metrics_sem['mAP']:.4f}")
 # # 7. Defense Evaluation (JPEG Compression)
 
 # %%
-from analysis.defense_analysis import jpeg_compression_defense
+from evaluation.defense_evaluation import jpeg_compression_defense
 
 defended_pgd = jpeg_compression_defense(adv_pgd, quality=75)
 defended_sem = jpeg_compression_defense(adv_sem, quality=75)
@@ -254,4 +254,4 @@ print(f"{'PGD':<15} {clean_metrics['mAP']:>10.4f} {pgd_metrics['mAP']:>10.4f} {d
 print(f"{'Semantic':<15} {clean_metrics['mAP']:>10.4f} {sem_metrics['mAP']:>10.4f} {def_sem_metrics['mAP']:>14.4f}")
 print("=" * 65)
 
-print("\nAnalysis complete.  See results/figures/ for saved plots.")
+print("\nEvaluation complete.  See results/figures/ for saved plots.")

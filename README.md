@@ -17,7 +17,7 @@ attack surface: an adversary who understands the label dependency graph can craf
 perturbations that exploit inter-label correlations to flip predictions far more
 effectively than label-agnostic attacks.
 
-This repository reproduces and extends the analysis from *Semantic-Aware Multi-Label
+This repository reproduces and extends the study from *Semantic-Aware Multi-Label
 Adversarial Attacks* (Mahmood et al., CVPR 2024), which demonstrated that
 **semantic-aware perturbations** consistently outperform standard FGSM and PGD attacks
 on multi-label benchmarks.
@@ -101,27 +101,27 @@ cd semantic-adversarial-attacks-study
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Run label co-occurrence analysis
-python analysis/label_cooccurrence.py \
+# Run label co-occurrence evaluation
+python evaluation/label_cooccurrence.py \
     --dataset voc \
     --annotation_path data/VOCdevkit/VOC2012/Annotations \
     --output_dir results/figures
 
 # Run attack evaluation
-python analysis/attack_effectiveness.py \
+python evaluation/attack_effectiveness.py \
     --model resnet101 \
     --attack_type semantic \
     --epsilon 0.031 \
     --dataset voc
 
 # Run transferability study
-python analysis/transferability_study.py \
+python evaluation/transferability_study.py \
     --source_model resnet101 \
     --target_models tresnet_l ml_decoder \
     --dataset voc
 
-# Run defense analysis
-python analysis/defense_analysis.py \
+# Run defense evaluation
+python evaluation/defense_evaluation.py \
     --model resnet101 \
     --dataset voc \
     --defense_type adversarial_training
@@ -138,18 +138,18 @@ semantic-adversarial-attacks-study/
 ├── configs/
 │   ├── voc_multilabel.yaml
 │   └── coco_multilabel.yaml
-├── analysis/
+├── evaluation/
 │   ├── label_cooccurrence.py
 │   ├── attack_effectiveness.py
 │   ├── transferability_study.py
-│   └── defense_analysis.py
+│   └── defense_evaluation.py
 ├── visualizations/
 │   ├── label_dependency_graph.py
 │   ├── perturbation_visualization.py
 │   ├── attack_success_heatmap.py
 │   └── confidence_shift_plots.py
 ├── notebooks/
-│   └── attack_analysis.py
+│   └── attack_exploration.py
 ├── docs/
 │   └── STUDY_NOTES.md
 └── results/

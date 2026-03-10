@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Defense effectiveness analysis against adversarial attacks on multi-label
+"""Defense effectiveness evaluation against adversarial attacks on multi-label
 classifiers.
 
 Evaluates:
@@ -30,7 +30,7 @@ from torch.utils.data import DataLoader
 from torchvision import transforms
 from tqdm import tqdm
 
-from analysis.attack_effectiveness import (
+from evaluation.attack_effectiveness import (
     compute_multilabel_metrics,
     fgsm_attack,
     load_multilabel_model,

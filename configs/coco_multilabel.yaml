@@ -8,7 +8,7 @@ dataset:
   image_dir: "data/coco/val2014"
   split: "val"
   num_classes: 80
-  # Full 80-class COCO label list (see analysis/label_cooccurrence.py)
+  # Full 80-class COCO label list (see evaluation/label_cooccurrence.py)
 
 model:
   architecture: "resnet101"        # resnet101 | tresnet_l | ml_decoder

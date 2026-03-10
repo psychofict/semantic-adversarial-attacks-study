@@ -93,7 +93,7 @@ adversarial training -- where training-time augmentation includes
 semantically crafted adversarial examples -- was significantly more
 effective, recovering roughly 40% of the lost mAP.
 
-## 4. Critical Analysis
+## 4. Critical Examination
 
 **Strengths of the paper:**
 - The formulation is clean and directly actionable: the co-occurrence graph
@@ -132,7 +132,7 @@ This work connects to several active research threads:
 ## 6. Practical Implications for Deployment
 
 For systems deploying multi-label classifiers in safety-critical domains
-(e.g., autonomous driving scene understanding, medical image analysis with
+(e.g., autonomous driving scene understanding, medical image evaluation with
 multiple findings), the results of this paper suggest that standard
 adversarial robustness evaluations underestimate the true risk.
 Robustness audits should include semantic-aware attacks to uncover
