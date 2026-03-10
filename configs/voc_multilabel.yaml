@@ -1,0 +1,97 @@
+# Configuration for PASCAL VOC 2012 multi-label adversarial attack experiments
+# Author: Ebenezer Tarubinga, Korea University
+
+dataset:
+  name: "voc2012"
+  root: "data/VOCdevkit/VOC2012"
+  annotation_dir: "data/VOCdevkit/VOC2012/Annotations"
+  image_dir: "data/VOCdevkit/VOC2012/JPEGImages"
+  split: "val"
+  num_classes: 20
+  label_names:
+    - "aeroplane"
+    - "bicycle"
+    - "bird"
+    - "boat"
+    - "bottle"
+    - "bus"
+    - "car"
+    - "cat"
+    - "chair"
+    - "cow"
+    - "diningtable"
+    - "dog"
+    - "horse"
+    - "motorbike"
+    - "person"
+    - "pottedplant"
+    - "sheep"
+    - "sofa"
+    - "train"
+    - "tvmonitor"
+
+model:
+  architecture: "resnet101"        # resnet101 | tresnet_l | ml_decoder
+  pretrained: true
+  checkpoint: null                 # path to fine-tuned .pth file
+  input_size: 448
+  threshold: 0.5
+
+attack:
+  types:
+    - "fgsm"
+    - "pgd"
+    - "semantic"
+  epsilon_values:
+    - 0.01568   # 4/255
+    - 0.03137   # 8/255
+    - 0.06275   # 16/255
+  pgd:
+    num_steps: 20
+    step_size: null   # auto: 2.5 * epsilon / num_steps
+    random_start: true
+  semantic:
+    num_steps: 20
+    step_size: null
+    alpha_semantic: 0.5
+    cooccurrence_path: "results/tables/voc_cooccurrence.npy"
+
+defense:
+  adversarial_training:
+    enabled: false
+    attack_type: "pgd"
+    epsilon: 0.03137
+    num_steps: 7
+    epochs: 30
+    lr: 0.001
+  jpeg_compression:
+    quality: 75
+  spatial_smoothing:
+    kernel_size: 3
+  bit_reduction:
+    bits: 4
+
+training:
+  batch_size: 32
+  num_workers: 4
+  optimizer: "sgd"
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  epochs: 50
+  scheduler: "cosine"
+
+evaluation:
+  batch_size: 64
+  metrics:
+    - "mAP"
+    - "per_label_AP"
+    - "precision"
+    - "recall"
+    - "attack_success_rate"
+
+output:
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  save_adversarial_examples: false
+  num_vis_samples: 16
