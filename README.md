@@ -165,21 +165,6 @@ This study is based on the work of Mahmood et al.:
 > Mahmood et al., CVPR 2024
 > [SemanticMLLAttacks](https://github.com/ahmadmahmoods/SemanticMLLAttacks)
 
-Conducted as part of M.Sc. AI research at Korea University under the supervision
-of **Prof. Seong-Whan Lee**.
-
-## Citation
-
-```bibtex
-@inproceedings{mahmood2024semantic,
-  title     = {Semantic-Aware Multi-Label Adversarial Attacks},
-  author    = {Mahmood, Ahmad and Others},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision
-               and Pattern Recognition (CVPR)},
-  year      = {2024}
-}
-```
-
 ## License
 
 MIT License -- see [LICENSE](LICENSE) for details.
